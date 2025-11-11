@@ -1,0 +1,48 @@
+public class CountingSortDescending {
+    public static void main(String[] args) {
+        int[] arr = {8, 3, 12, 5, 1, 9, 7, 4};
+        System.out.println("Array sebelum sorting:");
+        printArray(arr);
+        
+        countingSort(arr);
+        
+        System.out.println("Array setelah sorting (terbesar ke terkecil):");
+        printArray(arr);
+    }
+
+    public static void countingSort(int[] arr) {
+        int max = getMax(arr);
+        int[] count = new int[max + 1];
+        int[] output = new int[arr.length];
+        
+        // Hitung frekuensi
+        for (int num : arr) count[num]++;
+        
+        // Hitung kumulatif (untuk ascending biasa, tapi modifikasi untuk descending)
+        for (int i = max - 1; i >= 0; i--) {
+            count[i] += count[i + 1];
+        }
+        
+        // Bangun output array dari belakang untuk descending
+        for (int i = arr.length - 1; i >= 0; i--) {
+            output[count[arr[i]] - 1] = arr[i];
+            count[arr[i]]--;
+        }
+        
+        // Salin kembali ke arr
+        System.arraycopy(output, 0, arr, 0, arr.length);
+    }
+
+    public static int getMax(int[] arr) {
+        int max = arr[0];
+        for (int num : arr) if (num > max) max = num;
+        return max;
+    }
+
+    public static void printArray(int[] arr) {
+        for (int num : arr) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
